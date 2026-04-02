@@ -5,8 +5,10 @@ import { AnimatePresence, motion } from "framer-motion"
 import LoaderScreen from "@/components/screens/LoaderScreen"
 import IntroScreen from "@/components/screens/IntroScreen"
 import CakeScreen from "@/components/screens/CakeScreen"
+import BalloonScreen from "@/components/screens/BalloonScreen"
 import PhotosScreen from "@/components/screens/PhotosScreen"
 import MessageScreen from "@/components/screens/MessageScreen"
+import GiftScreen from "@/components/screens/GiftScreen" // <-- 1. Imported the final Gift screen
 
 export default function HomePage() {
   const [currentScreen, setCurrentScreen] = useState(0)
@@ -15,8 +17,10 @@ export default function HomePage() {
     <LoaderScreen key="loader" onDone={() => setCurrentScreen(1)} />,
     <IntroScreen key="intro" onNext={() => setCurrentScreen(2)} />,
     <CakeScreen key="cake" onNext={() => setCurrentScreen(3)} />,
-    <PhotosScreen key="photos" onNext={() => setCurrentScreen(4)} />,
-    <MessageScreen key="message" />,
+    <BalloonScreen key="balloon" onNext={() => setCurrentScreen(4)} />,
+    <PhotosScreen key="photos" onNext={() => setCurrentScreen(5)} />,
+    <MessageScreen key="message" onNext={() => setCurrentScreen(6)} />, // <-- 2. Added onNext to MessageScreen
+    <GiftScreen key="gift" />, // <-- 3. Added the final GiftScreen
   ]
 
   return (
@@ -46,7 +50,7 @@ export default function HomePage() {
           delay: 1,
         }}
         className="fixed bottom-4 right-4 text-sm text-black/40 pointer-events-none z-50 font-light">
-        @anujbuilds
+        @PCreations
       </motion.div>
     </main>
   )
